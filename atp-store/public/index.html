@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#3b82f6"><title>Store</title>
+<style>
+:root{--ac:#3b82f6;--tx:#f4f6ff;--mu:#a9b2d0;--g:rgba(255,255,255,.07);--gb:rgba(255,255,255,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--tx);background:#05060f;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;background:radial-gradient(40% 40% at 15% 20%,#2563eb99,#0000),radial-gradient(35% 35% at 85% 15%,#c026d388,#0000),radial-gradient(40% 40% at 80% 80%,#f9731666,#0000),radial-gradient(35% 35% at 20% 85%,#14b8a666,#0000),radial-gradient(30% 30% at 50% 50%,#7c3aed55,#0000);animation:dr 18s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(4%,3%) rotate(8deg) scale(1.08)}}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 5vw;background:rgba(10,12,30,.45);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid var(--gb)}
+.br{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.4px}.br img{height:34px;border-radius:9px}
+input::placeholder{color:var(--mu)}
+header input{flex:1;max-width:380px;margin-left:auto;padding:10px 16px;border-radius:999px;border:1px solid var(--gb);background:var(--g);color:var(--tx);font:inherit;backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%)}
+button,.btn{background:linear-gradient(135deg,var(--ac),#8b5cf6 60%,#ec4899);color:#fff;border:0;border-radius:999px;padding:10px 20px;font:700 14px inherit;cursor:pointer;text-decoration:none;display:inline-block;transition:.2s;box-shadow:0 10px 26px -10px var(--ac)}button:hover,.btn:hover{filter:brightness(1.15) saturate(1.2);transform:translateY(-2px)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:30px;padding:10vh 5vw 7vh}
+.hero h1{font-size:clamp(36px,6.4vw,76px);line-height:1.03;margin:0 0 16px;letter-spacing:-2.5px;background:linear-gradient(100deg,#93c5fd,#c4b5fd 30%,#f9a8d4 60%,#fdba74 85%,#93c5fd);background-size:220%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite}
+@keyframes sh{to{background-position:220% 0}}
+.hero p{color:var(--mu);font-size:18px;max-width:520px;margin:0 0 26px}
+.orb{aspect-ratio:1;max-width:380px;justify-self:center;width:100%;border-radius:50%;background:conic-gradient(#3b82f6,#8b5cf6,#ec4899,#f97316,#14b8a6,#3b82f6);animation:sp 14s linear infinite;position:relative;box-shadow:0 0 110px #8b5cf688}
+.orb::after{content:"";position:absolute;inset:11%;border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid var(--gb)}@keyframes sp{to{transform:rotate(360deg)}}
+main{padding:0 5vw 60px}#chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 24px}
+.chip{background:var(--g);border:1px solid var(--gb);color:var(--tx);box-shadow:none;backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%)}.chip.on{background:linear-gradient(135deg,var(--ac),#8b5cf6 60%,#ec4899);border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;perspective:1000px}
+.grid>.card:nth-child(6n+1){--h:#60a5fa}.grid>.card:nth-child(6n+2){--h:#c084fc}.grid>.card:nth-child(6n+3){--h:#f472b6}.grid>.card:nth-child(6n+4){--h:#fb923c}.grid>.card:nth-child(6n+5){--h:#2dd4bf}.grid>.card:nth-child(6n+6){--h:#facc15}
+.card{--h:#60a5fa;position:relative;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid var(--gb);border-radius:24px;padding:18px;backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);box-shadow:0 20px 50px -25px #000;transition:transform .15s,border-color .25s;transform-style:preserve-3d}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--h) 45%,transparent),transparent 62%);opacity:0;transition:.3s;pointer-events:none}
+.card:hover{border-color:var(--h);box-shadow:0 24px 60px -24px var(--h)}.card:hover::before{opacity:1}
+.vis{position:relative;height:170px;display:grid;place-items:center;font-size:90px;transform:translateZ(40px);animation:fl 5s ease-in-out infinite}@keyframes fl{50%{transform:translateZ(40px) translateY(-10px)}}
+.vis::before{content:"";position:absolute;inset:8%;z-index:-1;background:radial-gradient(circle,var(--h),transparent 66%);opacity:.5;filter:blur(20px)}
+.vis img{max-width:100%;max-height:170px;object-fit:contain;filter:drop-shadow(0 14px 14px #0009)}
+.cat{color:var(--h);font-size:12px;text-transform:uppercase;letter-spacing:1.4px;margin-top:10px;font-weight:700}.card h3{margin:2px 0 8px;font-size:17px}
+.pr{display:flex;justify-content:space-between;align-items:center}.pr b{font-size:21px;background:linear-gradient(90deg,#fff,var(--h));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card button{background:linear-gradient(135deg,var(--h),#8b5cf6);box-shadow:0 10px 24px -10px var(--h)}.low{color:#fbbf24;font-size:12px;margin-top:6px}
+footer{border-top:1px solid var(--gb);padding:30px 5vw;color:var(--mu);display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;background:rgba(10,12,30,.4);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%)}
+.dr{position:fixed;inset:0;background:rgba(3,4,12,.5);backdrop-filter:blur(6px);z-index:9;display:flex;justify-content:flex-end}
+.dr>div{width:min(420px,100%);height:100%;background:rgba(22,24,52,.62);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);padding:20px;overflow:auto;border-left:1px solid var(--gb)}
+.ln{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--gb)}.ln span{flex:1}.q{display:flex;gap:6px;align-items:center}.q button{padding:2px 10px}
+input.f{width:100%;margin:6px 0;padding:11px 14px;border-radius:12px;border:1px solid var(--gb);background:var(--g);color:var(--tx);font:inherit}
+.x{background:var(--g)!important;border:1px solid var(--gb);color:var(--tx);box-shadow:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.orb{display:none}header input{max-width:none}}
+
+#pt{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.orb{animation:none!important;background:none!important;box-shadow:none!important;position:relative}
+.orb::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#3b82f6,#8b5cf6,#ec4899,#f97316,#14b8a6,#3b82f6);animation:sp 14s linear infinite;box-shadow:0 0 110px #8b5cf688;opacity:.85}
+.fp{position:absolute;z-index:2;width:34%;transition:transform .25s ease-out}.fp i{display:grid;place-items:center;font-style:normal;font-size:clamp(44px,6vw,84px);animation:bob 4.5s ease-in-out infinite;filter:drop-shadow(0 18px 18px #000a)}.fp img{max-width:100%;max-height:120px;object-fit:contain}
+@keyframes bob{50%{transform:translateY(-16px) rotate(6deg)}}
+.mq{overflow:hidden;border-block:1px solid var(--gb);background:rgba(255,255,255,.05);padding:14px 0;margin-bottom:32px}.mq>div{display:flex;gap:46px;width:max-content;animation:mq 34s linear infinite}.mq:hover>div{animation-play-state:paused}
+.mq span{white-space:nowrap;font-weight:600}.mq img{height:24px;vertical-align:middle}.mq b{color:#fbbf24;margin-left:4px}@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes up{from{opacity:0;translate:0 36px}}.card{animation:up .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+</style></head><body><canvas id="pt"></canvas>
+<header><div class="br" id="br"></div><input id="q" placeholder="Search products…"><button class="x" id="tb">Track order</button><button id="cb">Cart (<span id="cn">0</span>)</button></header>
+<section class="hero"><div><h1 id="h1"></h1><p id="hp"></p><a class="btn" href="#shop">Shop now</a></div><div class="orb" id="fl"></div></section>
+<div class="mq" id="mq"><div id="mqt"></div></div><main id="shop"><div id="chips"></div><div class="grid" id="g"></div></main>
+<footer id="ft"></footer><div id="dr"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),rs=n=>'Rs. '+Math.round(n).toLocaleString('en-PK');
+let D={settings:{},products:[]},cat='All',cart=[];try{cart=JSON.parse(localStorage.getItem('c')||'[]')}catch(e){}
+const sv=()=>{try{localStorage.setItem('c',JSON.stringify(cart))}catch(e){}$('#cn').textContent=cart.reduce((a,i)=>a+i.qty,0)};
+fetch('/api/shop').then(r=>r.json()).then(d=>{D=d;paint()}).catch(()=>$('#g').innerHTML='<p>Unable to load products. Please refresh.</p>');
+function paint(){const s=D.settings;document.documentElement.style.setProperty('--ac',s.color||'#3b82f6');document.title=(s.name||'Store')+(s.tag?' — '+s.tag:'');
+ $('#br').innerHTML=(s.logo?`<img src="${esc(s.logo)}" alt="">`:'')+esc(s.name||'Store');$('#h1').textContent=s.hero||s.tag||'Technology you can trust.';$('#hp').textContent=s.tag||'Genuine products. Fair prices.';
+ $('#ft').innerHTML=`<div><b style="color:var(--tx)">${esc(s.name||'')}</b><br>${esc(s.addr||'')}</div><div>${s.phone?'Call: '+esc(s.phone):''}</div><div>© ${new Date().getFullYear()} ${esc(s.name||'')}</div>`;
+ const cats=['All',...new Set(D.products.map(p=>p.cat).filter(Boolean))];$('#chips').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ $('#chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{cat=b.dataset.c;paint()});grid();sv();fx()}
+function grid(){const t=$('#q').value.toLowerCase(),l=D.products.filter(p=>(cat==='All'||p.cat===cat)&&p.name.toLowerCase().includes(t));
+ $('#g').innerHTML=l.map((p,i)=>`<div class="card" style="--i:${Math.min(i,12)}"><div class="vis">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:esc(p.emoji||'📦')}</div><div class="cat">${esc(p.cat)}</div><h3>${esc(p.name)}</h3><div class="pr"><b>${rs(p.price)}</b><button data-a="${esc(p.id)}">Add to cart</button></div>${p.qty<=3?`<div class="low">Only ${p.qty} left</div>`:''}</div>`).join('')||'<p style="color:var(--mu)">No products found.</p>';
+ $('#g').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const i=cart.find(x=>x.id===b.dataset.a),p=D.products.find(x=>x.id===b.dataset.a);if(i){if(i.qty<p.qty)i.qty++}else cart.push({id:p.id,qty:1});sv();b.textContent='Added ✓';setTimeout(()=>b.textContent='Add to cart',900)});
+ $('#g').querySelectorAll('.card').forEach(c=>{c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--mx',(x+.5)*100+'%');c.style.setProperty('--my',(y+.5)*100+'%');c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`};c.onmouseleave=()=>c.style.transform=''})}
+const ST={new:'Received ✅',confirmed:'Confirmed 👍',ready:'Ready for pickup 📦',done:'Completed 🎉'};
+$('#tb').onclick=()=>{$('#dr').innerHTML=`<div class="dr"><div><div style="display:flex;justify-content:space-between"><h2 style="margin:0">Track your order</h2><button class="x" id="cl">✕</button></div><input class="f" id="ti" placeholder="Order number"><input class="f" id="tp" placeholder="Phone used for the order"><button id="tg" style="width:100%">Check status</button><div id="tr" style="margin-top:14px"></div></div></div>`;
+ $('#cl').onclick=()=>$('#dr').innerHTML='';$('#tg').onclick=async()=>{const r=await fetch('/api/track?id='+encodeURIComponent($('#ti').value)+'&phone='+encodeURIComponent($('#tp').value)),j=await r.json();$('#tr').innerHTML=r.ok?`<h3>${ST[j.status]||esc(j.status)}</h3>${j.items.map(i=>esc(i.name)+' × '+i.qty).join(', ')}<br>${rs(j.total)}`:esc(j.error)}};
+$('#q').oninput=grid;$('#cb').onclick=drawer;
+function lines(){return cart.map(i=>({...i,p:D.products.find(x=>x.id===i.id)})).filter(i=>i.p)}
+function drawer(msg){const L=lines(),tot=L.reduce((a,i)=>a+i.p.price*i.qty,0);
+ $('#dr').innerHTML=`<div class="dr"><div><div style="display:flex;justify-content:space-between"><h2 style="margin:0">Your cart</h2><button class="x" id="cl">✕</button></div>${typeof msg==='string'?msg:`
+ ${L.map(i=>`<div class="ln"><span>${esc(i.p.name)}<br><small style="color:var(--mu)">${rs(i.p.price)}</small></span><div class="q"><button data-m="${esc(i.id)}">−</button>${i.qty}<button data-p="${esc(i.id)}">+</button></div></div>`).join('')||'<p style="color:var(--mu)">Your cart is empty.</p>'}
+ ${L.length?`<h3>Total: ${rs(tot)}</h3><input class="f" id="on" placeholder="Full name"><input class="f" id="op" placeholder="Phone number"><input class="f" id="ot" placeholder="Note (optional)"><button id="go" style="width:100%;margin-top:8px">Place order</button><p style="color:var(--mu);font-size:13px">${esc(D.settings.pay||'Pay at the shop or on delivery.')} We will contact you to confirm.</p>`:''}`}</div></div>`;
+ $('#cl').onclick=()=>$('#dr').innerHTML='';
+ $('#dr').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const i=cart.find(x=>x.id===b.dataset.m);if(--i.qty<1)cart=cart.filter(x=>x!==i);sv();drawer()});
+ $('#dr').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const i=cart.find(x=>x.id===b.dataset.p);if(i.qty<D.products.find(x=>x.id===i.id).qty)i.qty++;sv();drawer()});
+ if($('#go'))$('#go').onclick=async()=>{const body={name:$('#on').value.trim(),phone:$('#op').value.trim(),note:$('#ot').value,items:L.map(i=>({pid:i.id,qty:i.qty}))};
+  try{const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),j=await r.json();if(!r.ok)throw new Error(j.error);
+   cart=[];sv();const wa=(D.settings.wa||'').replace(/\D/g,'');drawer(`<h3>Thank you! 🎉</h3><p>Your order <b>${esc(j.id)}</b> has been received. We will contact you shortly.</p>${wa?`<a class="btn" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent('Hi, I placed order '+j.id)}">Message us on WhatsApp</a>`:''}`)}catch(e){alert(e.message||'Something went wrong')}}}
+
+function fx(){const L=D.products.slice(0,6),pos=[[52,0],[0,26],[64,46],[14,62],[36,28],[72,14]],v=p=>p.img?`<img src="${esc(p.img)}" alt="">`:esc(p.emoji||'📦');
+ $('#fl').innerHTML=L.map((p,i)=>`<div class="fp" data-d="${(.4+i*.22).toFixed(2)}" style="left:${pos[i][0]}%;top:${pos[i][1]}%"><i style="animation-delay:${-i*.9}s">${v(p)}</i></div>`).join('');
+ const m=D.products.map(p=>`<span>${v(p)} ${esc(p.name)} <b>${rs(p.price)}</b></span>`).join('');$('#mqt').innerHTML=m+m;$('#mq').hidden=!D.products.length}
+addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;document.querySelectorAll('.fp').forEach(f=>{const d=+f.dataset.d;f.style.transform=`translate(${-x*110*d}px,${-y*80*d}px)`})});
+(()=>{const c=$('#pt'),x=c.getContext('2d'),M={x:-999,y:-999},N=innerWidth<700?38:80,P=[];let W,H;const rz=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rz();addEventListener('resize',rz);
+ for(let i=0;i<N;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.6,vy:(Math.random()-.5)*.6,h:Math.random()*360,r:1.6+Math.random()*2.6});
+ addEventListener('mousemove',e=>{M.x=e.clientX;M.y=e.clientY});addEventListener('touchmove',e=>{M.x=e.touches[0].clientX;M.y=e.touches[0].clientY},{passive:true});
+ (function f(){x.clearRect(0,0,W,H);for(const a of P){const dx=a.x-M.x,dy=a.y-M.y,d=Math.hypot(dx,dy)+.01;if(d<150){a.vx+=dx/d*.12;a.vy+=dy/d*.12}a.vx*=.985;a.vy*=.985;const s=Math.hypot(a.vx,a.vy);if(s<.25){a.vx*=1.05;a.vy*=1.05}if(s>2.5){a.vx*=.8;a.vy*=.8}
+  a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;x.fillStyle=`hsl(${a.h},95%,68%)`;x.beginPath();x.arc(a.x,a.y,a.r,0,7);x.fill();
+  if(d<200){x.strokeStyle=`hsla(${a.h},95%,72%,${1-d/200})`;x.lineWidth=1.2;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(M.x,M.y);x.stroke()}}
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const e=Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y);if(e<120){x.strokeStyle=`hsla(${P[i].h},90%,70%,${.35*(1-e/120)})`;x.lineWidth=1;x.beginPath();x.moveTo(P[i].x,P[i].y);x.lineTo(P[j].x,P[j].y);x.stroke()}}
+  requestAnimationFrame(f)})()})();
+try{navigator.serviceWorker.register('/sw.js').catch(()=>{})}catch(e){}
+</script></body></html>
