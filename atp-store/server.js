@@ -1,4 +1,6 @@
-const express=require('express'),{MongoClient}=require('mongodb'),crypto=require('crypto');
+import crypto from 'node:crypto';
+import express from 'express';
+import { MongoClient } from 'mongodb';
 const {MONGODB_URI,ADMIN_PASSWORD}=process.env,SEC=process.env.SECRET||ADMIN_PASSWORD||'';
 if(!MONGODB_URI||!ADMIN_PASSWORD){console.error('Set MONGODB_URI and ADMIN_PASSWORD');process.exit(1)}
 const app=express();app.use(express.json({limit:'2mb'}));app.set('trust proxy',1);
